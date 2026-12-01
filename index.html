@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b14">
+    <title>天氣小幫手｜科學互動遊戲</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="返回天氣選擇">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <span>小小天氣研究所</span>
+        </a>
+        <span class="subject-tag">生活中的科學</span>
+      </header>
+
+      <section id="welcome" class="welcome screen" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> 今天的天氣任務</p>
+          <h1 id="welcome-title">天氣小幫手</h1>
+          <p class="welcome-lede">天氣不一樣，需要的物品也不一樣。<br>選一種天氣，幫小人準備好吧！</p>
+        </div>
+        <div class="weather-options" aria-label="選擇天氣">
+          <button class="weather-card sunny-card" type="button" data-weather="sunny">
+            <span class="weather-art" aria-hidden="true">☀️</span>
+            <span class="weather-name">晴天</span>
+            <span class="weather-hint">陽光普照的一天</span>
+            <span class="card-arrow" aria-hidden="true">開始探索　↗</span>
+          </button>
+          <button class="weather-card rainy-card" type="button" data-weather="rainy">
+            <span class="weather-art" aria-hidden="true">🌧️</span>
+            <span class="weather-name">雨天</span>
+            <span class="weather-hint">雨滴答滴答地下</span>
+            <span class="card-arrow" aria-hidden="true">開始探索　↗</span>
+          </button>
+        </div>
+        <p class="welcome-footer"><span aria-hidden="true">☝️</span> 用滑鼠點一點，一起發現天氣的秘密</p>
+      </section>
+
+      <section id="scene" class="scene screen" hidden aria-labelledby="scene-title">
+        <div class="scene-heading">
+          <button id="back-button" class="back-button" type="button">←　選擇其他天氣</button>
+          <p class="eyebrow" id="scene-eyebrow"></p>
+          <h1 id="scene-title"></h1>
+          <p id="scene-instruction" class="scene-instruction"></p>
+        </div>
+
+        <div id="playground" class="playground">
+          <div id="sun-art" class="sun-art" aria-hidden="true">☀️</div>
+          <div id="cloud-art" class="cloud-art" aria-hidden="true">☁️</div>
+          <div id="sun-rays" class="sun-rays" aria-hidden="true"></div>
+          <div id="rain-layer" class="rain-layer" aria-hidden="true"></div>
+          <div id="puddle" class="puddle" aria-hidden="true"></div>
+          <button id="character" class="character" type="button" aria-label="點擊小人感受天氣">
+            <span id="character-face" class="character-face" aria-hidden="true">🙂</span>
+            <span id="character-name" class="character-name">小明</span>
+          </button>
+          <span id="weather-caption" class="weather-caption"></span>
+        </div>
+
+        <div class="activity-panel">
+          <p id="activity-prompt" class="activity-prompt"></p>
+          <div id="choices" class="choices" aria-label="選擇合適的物品">
+            <button class="choice-button" type="button" data-choice="first">
+              <span class="choice-icon" aria-hidden="true"></span>
+              <span class="choice-label"></span>
+            </button>
+            <button class="choice-button" type="button" data-choice="second">
+              <span class="choice-icon" aria-hidden="true"></span>
+              <span class="choice-label"></span>
+            </button>
+          </div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          <button id="retry-button" class="retry-button" type="button" hidden>再試一次</button>
+        </div>
+        <p class="sound-note">🔊 點擊後會播放粵語語音及情境聲音</p>
+      </section>
+    </main>
+  </body>
+</html>
